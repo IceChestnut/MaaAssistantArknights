@@ -119,6 +119,7 @@ public static class ConfigFactory
             {
                 _logger.Information("Failed to load configuration file, creating a new one");
                 parsed = new Root();
+                GpuOption.ApplyInitialSelection(parsed.Gui.Performance);
                 parsed.Configurations.Add(parsed.Current, new SpecificConfig());
             }
 
