@@ -68,6 +68,12 @@ bool asst::CopilotTask::set_params(const json::value& params)
         return false;
     }
 
+    int stone = params.get("stone", 0);                                               // 最大吃石头数量
+    if (stone < 0) {
+        LogError << __FUNCTION__ << "CopilotTask set_params failed, invalid stone:" << stone;
+        return false;
+    }
+
     bool use_sanity_potion = params.get("use_sanity_potion", false);                 // 是否使用理智药
     bool with_formation = params.get("formation", false);                            // 是否使用自动编队
     int formation_index = params.get("formation_index", 0);                          // 选择第几个编队，0为不选择
@@ -198,6 +204,14 @@ bool asst::CopilotTask::set_params(const json::value& params)
     }
 
     m_medicine_task_ptr->set_enable(use_sanity_potion);
+
+    // 碎石开关：默认 0 禁用碎石。前缀任务（如 BattleStartPre@StoneConfirm）由
+    // ProcessTask::calc_time_limit 的后缀匹配继承该上限。
+    for (const auto& subtask : m_subtasks) {
+        if (auto process_task = std::dynamic_pointer_cast<ProcessTask>(subtask)) {
+            process_task->set_times_limit("StoneConfirm", stone).set_times_limit("UseStone", stone);
+        }
+    }
 
     m_formation_task_ptr->set_enable(with_formation);
     m_formation_task_ptr->set_select_formation(formation_index);

@@ -1229,6 +1229,12 @@ Tag 等级（大于等于 3）和对应的希望招募时限，单位为分钟�
 @optional  
 是否允许在剩余理智不足时使用理智药。  
 :::  
+::: field stone  
+@type number  
+@default 0  
+@optional  
+最大吃石头数量。0 表示禁止碎石（默认）。  
+:::  
 ::: field formation  
 @type boolean  
 @default false  
@@ -1301,6 +1307,7 @@ Tag 等级（大于等于 3）和对应的希望招募时限，单位为分钟�
    "filename": "copilot/1-7.json",
    "loop_times": 2,
    "use_sanity_potion": false,
+   "stone": 0,
    "formation": true,
    "formation_index": 1,
    "user_additional": [
